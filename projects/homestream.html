@@ -1,125 +1,113 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-  <link rel="icon" type="image/png" href="favicon.png">
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Homestream | Robert Schilp</title>
-
-  <link rel="stylesheet" href="../styles.css" />
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Homestream · Robert Schilp</title>
+  <meta name="description" content="An AI-powered real-estate platform that helps investors screen deals in minutes instead of days." />
+  <meta property="og:title" content="Homestream · Robert Schilp" />
+  <meta property="og:description" content="An AI-powered real-estate platform that helps investors screen deals in minutes instead of days." />
+  <meta name="theme-color" content="#08090b" />
+  <link rel="icon" type="image/png" href="../favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/site.css" />
+  <link rel="stylesheet" href="../css/home.css" />
+  <link rel="stylesheet" href="../css/project.css" />
 </head>
+<body data-root="../">
 
-<body>
-  <header class="navbar">
-  <div class="nav-container">
-    <!-- Left: Home icon -->
-    <a href="../index.html" class="nav-home">
-      <img src="../assets/home1.png" alt="Home" class="home-icon" />
-    </a>
-
-    <!-- Right: Navigation links -->
-    <nav>
-      <ul class="nav-links">
-        <li><a href="../projects.html">Projects</a></li>
-        <li><a href="../bio.html">Bio</a></li>
-        <li><a href="../hobbies.html">Hobbies</a></li>
-        <li><a href="../assets/resume.pdf" target="_blank">Resume</a></li>
-      </ul>
-    </nav>
-  </div>
+<header class="nav">
+  <a class="logo" href="../index.html">RS<span class="lime">.</span></a>
+  <ul>
+    <li><a href="../index.html#work">work</a></li>
+    <li class="hide-m"><a href="../index.html#experience">experience</a></li>
+    <li class="hide-m"><a href="../index.html#journey">journey</a></li>
+    <li class="hide-m"><a href="../index.html#life">life</a></li>
+    <li><a href="../assets/resume.pdf" target="_blank" rel="noopener">resume</a></li>
+    <li><button class="kbtn" data-palette aria-label="Open command menu">⌘K</button></li>
+  </ul>
 </header>
 
-  <!-- Project Content -->
-  <section class="section project-detail">
-    <h1 class="project-title">Homestream</h1>
-    <p class="project-tagline">
-      AI-powered real estate analysis for modern investors.
-    </p>
-
-    <div class="project-hero-container">
-      <img src="../assets/homestream.jpg" alt="Homestream preview" class="project-hero" />
+<main>
+  <div class="p-hero">
+    <div class="wrap">
+      <a class="back" href="../index.html#work">← all work</a>
+      <h1 class="rv">Homestream<span class="lime">.</span></h1>
+      <p class="tagline rv d1">An AI-powered real-estate platform that helps investors screen deals in minutes instead of days.</p>
+      <div class="meta rv d2"><div><small>Role</small><span>Co-founder</span></div><div><small>Timeline</small><span>May 2025 – May 2026</span></div><div><small>Stack</small><span>Property & market APIs · Python · Figma</span></div><div><small>Where</small><span>Ann Arbor SPARK client</span></div></div>
+      <div class="p-cover rv d3"><img src="../assets/opt/homestream-1.webp" alt="Homestream dashboard"></div>
     </div>
+  </div>
 
-
-    <h3>Overview</h3>
-    <p>
-      Homestream is an AI-powered real estate analysis platform built to help investors evaluate potential deals
-      quickly, clearly, and with confidence. It aggregates property, market, and financial data into a single structured
-      view, replacing intuition-driven decisions with transparent, data-backed insights. By automating key steps like
-      deal screening, pricing analysis, and investment scoring, Homestream reduces friction in the early stages of due
-      diligence and allows investors to focus on the opportunities that truly matter. The platform is designed with
-      scalability in mind, enabling both individual investors and teams to make smarter, faster decisions as they grow.
-    </p>
-
-    <h3>Why We Built It</h3>
-    <p>
-      My co-founder and I built Homestream as a long-term tool we plan to use in the future. As a data science major
-      with ambitions to build a large, geographically diverse real estate portfolio, I wanted a system that could scale
-      with both my technical skills and investment goals over time. Growing up, I spent long periods living abroad, and
-      when I returned home for summers my family would travel across the U.S., visiting different states—those
-      experiences shaped a long-standing goal of owning property in every state. Homestream is my way of turning that
-      vision into something practical: a data-driven framework I can rely on as I evaluate markets, manage risk, and
-      make smarter decisions as my portfolio grows.
-    </p>
-
-    <h3>My Role</h3>
-    <p>From a technical perspective, Homestream is built around cost-efficient data ingestion, API integration, and
-      analytical modeling. I was responsible for sourcing and evaluating third-party APIs that provided reliable
-      property, market, and financial data while remaining economically viable at scale, with a focus on selecting
-      datasets that could be meaningfully contrasted against a user’s existing technology stack. Using this data, I
-      designed and implemented calculations for key investment metrics such as estimated rehabilitation costs and deal
-      viability scores. Throughout development, I engaged directly with multiple API providers through exploratory and
-      technical calls to assess data quality, coverage, pricing models, and long-term scalability before integration.
-    </p>
-
-    <h3>Milestones</h3>
-    <ul>
-      <li>Semifinalist in 2025 University of Michigan Business Challenge</li>
-      <li>Individually raised 25k in non-dilutive funding toward the project</li>
-      <li>2025 Ann Arbor Spark Clients</li>
-      <li>2025 University of Michigan Dare To Dream Phase III</li>
-    </ul>
-    <h3>My Takeaways</h3>
-    <ul>
-      <li>After spending over 12 hours in various user-tests, I learned the importance of iterative design and user feedback in refining product features.</li>
-      <li>I spend two months cold messaging potential users to build a list of 50+ beta testers - I learned the value of direct engagement and building relationships with potential users.</li>
-      <li>Development is NOT linear. We must've pivoted a dozen times because things failed, APIs got too expensive, or we realized we were reinventing the wheel.</li>
-      <li>I'm skilled at explaining complex technical concepts in simple terms to non-technical stakeholders - this is something I hope to continue improving.</li>
-    </ul>
-    <div class="gallery-grid">
-
-      <img src="../assets/homestream-1.png" alt="Homestream dashboard view" />
-      <img src="../assets/homestream-2.png" alt="Homestream property analysis view" />
-      <img src="../assets/homestream-3.png" alt="Homestream deal evaluation view" />
+  <div class="wrap">
+    <div class="p-body">
+      <ul class="p-toc"><li><a href="#milestones">Milestones</a></li><li><a href="#try-it">Try it</a></li><li><a href="#overview">Overview</a></li><li><a href="#why-we-built-it">Why we built it</a></li><li><a href="#what-i-did">What I did</a></li><li><a href="#what-i-learned">What I learned</a></li><li><a href="#gallery">Gallery</a></li></ul>
+      <div class="p-main">
+        <section id="milestones" class="rv"><h2>Milestones</h2><div class="mstones">
+        <div><b>$25k+</b><span>non-dilutive funding I raised</span></div>
+        <div><b>50+</b><span>demos led for customers and investors</span></div>
+        <div><b>Semifinalist</b><span>2026 University of Michigan Business Challenge</span></div>
+        <div><b>SPARK</b><span>Ann Arbor SPARK client · U-M Dare to Dream Phase III</span></div>
+      </div></section><section id="try-it" class="rv"><h2>Try it</h2>
+<div class="card wcard demo">
+  <div class="top"><h3>Quick deal screen</h3><span class="badge">● try it</span></div>
+  <p class="illus" style="margin-bottom:6px">The first pass Homestream automates, using standard rental formulas.</p>
+  <label for="hs-price">Purchase price · $<span id="hs-pv">180,000</span></label>
+  <input id="hs-price" type="range" min="60000" max="500000" step="5000" value="180000">
+  <label for="hs-rent">Monthly rent · $<span id="hs-rv">1,750</span></label>
+  <input id="hs-rent" type="range" min="600" max="5000" step="25" value="1750">
+  <div class="hs-out">
+    <div><div class="big" id="hs-score">—</div><small>deal score</small></div>
+    <div style="flex:1">
+      <small>cap rate <b id="hs-cap" style="color:var(--fg)">—</b> · 1% rule <b id="hs-one">—</b></small>
+      <div class="bar"><i id="hs-bar" style="width:0"></i></div>
+      <small id="hs-verdict"></small>
     </div>
-  </section>
-
-
-  <!-- Footer -->
-  <footer class="footer">
-    <div class="footer-content">
-      <div class="footer-socials">
-        <a href="https://www.instagram.com/robertschilp20" target="_blank" aria-label="Instagram">
-          <img src="assets/instagram.png" alt="Instagram" />
-        </a>
-
-        <a href="https://www.linkedin.com/in/robertschilp/" target="_blank" aria-label="LinkedIn">
-          <img src="assets/linkedin.png" alt="LinkedIn" />
-        </a>
-
-        <a href="https://github.com/rschilp" target="_blank" aria-label="GitHub">
-          <img src="assets/github.png" alt="GitHub" />
-        </a>
+  </div>
+</div></section><section id="overview" class="rv"><h2>Overview</h2><p>Homestream pulls property, market and financial data into one structured view, so investors can judge a deal on data instead of gut feel. It automates the slow early steps of due diligence (deal screening, pricing analysis, investment scoring) so you only spend real time on the deals that deserve it.</p>
+        <p>It was built to scale from a single investor to a team.</p></section><section id="why-we-built-it" class="rv"><h2>Why we built it</h2><p>Growing up, I spent long stretches living abroad, and when we came home for summers my family would travel across the U.S. That turned into a long-term goal: own property in every state.</p>
+        <p>Homestream is how I make that practical: a data-driven framework I can rely on to evaluate markets and manage risk as a portfolio grows. My co-founder and I built it as a tool we plan to use ourselves.</p></section><section id="what-i-did" class="rv"><h2>What I did</h2><p>I owned the data side. I sourced and evaluated third-party APIs for property, market and financial data, balancing data quality and coverage against cost at scale, and held exploratory and technical calls with multiple providers before we integrated anything.</p>
+        <p>On top of that data I designed the calculations for key investment metrics, such as estimated rehab costs and deal-viability scores. On the business side I raised the funding and ran the demos.</p></section><section id="what-i-learned" class="rv"><h2>What I learned</h2><ul class="pts">
+        <li><b>Users rewrite your roadmap.</b> 12+ hours of user testing taught me how much iterative design matters.</li>
+        <li><b>Distribution is work.</b> I spent two months cold-messaging investors to build a list of 50+ beta testers.</li>
+        <li><b>Development is not linear.</b> We pivoted a dozen times because things broke, APIs got too expensive, or we realized we were reinventing the wheel.</li>
+        <li><b>Translation is a skill.</b> I'm good at explaining technical ideas to non-technical people, and I want to keep getting better at it.</li>
+      </ul></section>
+        <section id="gallery" class="rv"><h2>Gallery</h2><div class="gallery"><figure class="wide"><img src="../assets/opt/homestream-2.webp" alt="Property analysis view" loading="lazy"><figcaption>Property analysis view</figcaption></figure><figure class=""><img src="../assets/opt/homestream-3.webp" alt="Deal evaluation view" loading="lazy"><figcaption>Deal evaluation view</figcaption></figure><figure class=""><img src="../assets/opt/homestream.webp" alt="Homestream" loading="lazy"><figcaption>Homestream</figcaption></figure></div></section>
       </div>
-
-      <p>© 2026 Robert Schilp</p>
     </div>
-  </footer>
-</body>
 
+    <a class="next" href="parkingpest.html"><div><small>next project</small><b>Parking Pest</b></div><span class="arr">→</span></a>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="row" style="margin-top:0">
+      <span>© 2026 Robert Schilp · press <button class="kbtn" data-palette>⌘K</button></span>
+      <nav><a href="https://www.linkedin.com/in/robertschilp/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/rschilp" target="_blank" rel="noopener">GitHub</a><a href="mailto:rschilp@umich.edu">Email</a><a href="../assets/resume.pdf" target="_blank" rel="noopener">Resume</a></nav>
+    </div>
+  </div>
+</footer>
+
+<div class="lb" id="lb"><img alt=""></div>
+<script src="../js/site.js"></script>
+<script src="../js/demos.js"></script>
+<script>
+  // table of contents highlight + click-to-zoom gallery
+  (() => {
+    const links = [...document.querySelectorAll('.p-toc a')];
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id));
+    }), { rootMargin: '-30% 0px -60% 0px' });
+    links.forEach(a => { const s = document.querySelector(a.getAttribute('href')); s && io.observe(s); });
+    const lb = document.getElementById('lb'), lbi = lb.querySelector('img');
+    document.querySelectorAll('.gallery img, .p-cover img').forEach(img => img.addEventListener('click', () => { lbi.src = img.src; lbi.alt = img.alt; lb.classList.add('open'); }));
+    lb.addEventListener('click', () => lb.classList.remove('open'));
+    addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('open'); });
+  })();
+</script>
+</body>
 </html>
