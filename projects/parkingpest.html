@@ -1,133 +1,110 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <link rel="icon" type="image/png" href="favicon.png">
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Parking Pest | Robert Schilp</title>
-
-    <link rel="stylesheet" href="../styles.css" />
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Parking Pest · Robert Schilp</title>
+  <meta name="description" content="Beating University of Michigan parking enforcement by predicting when they are most likely to ticket." />
+  <meta property="og:title" content="Parking Pest · Robert Schilp" />
+  <meta property="og:description" content="Beating University of Michigan parking enforcement by predicting when they are most likely to ticket." />
+  <meta name="theme-color" content="#08090b" />
+  <link rel="icon" type="image/png" href="../favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/site.css" />
+  <link rel="stylesheet" href="../css/home.css" />
+  <link rel="stylesheet" href="../css/project.css" />
 </head>
+<body data-root="../">
 
-<body>
-    <header class="navbar">
-        <div class="nav-container">
-            <!-- Left: Home icon -->
-            <a href="../index.html" class="nav-home">
-                <img src="../assets/home1.png" alt="Home" class="home-icon" />
-            </a>
+<header class="nav">
+  <a class="logo" href="../index.html">RS<span class="lime">.</span></a>
+  <ul>
+    <li><a href="../index.html#work">work</a></li>
+    <li class="hide-m"><a href="../index.html#experience">experience</a></li>
+    <li class="hide-m"><a href="../index.html#journey">journey</a></li>
+    <li class="hide-m"><a href="../index.html#life">life</a></li>
+    <li><a href="../assets/resume.pdf" target="_blank" rel="noopener">resume</a></li>
+    <li><button class="kbtn" data-palette aria-label="Open command menu">⌘K</button></li>
+  </ul>
+</header>
 
-            <!-- Right: Navigation links -->
-            <nav>
-                <ul class="nav-links">
-                    <li><a href="../projects.html">Projects</a></li>
-                    <li><a href="../bio.html">Bio</a></li>
-                    <li><a href="../hobbies.html">Hobbies</a></li>
-                    <li><a href="../assets/resume.pdf" target="_blank">Resume</a></li>
-                </ul>
-            </nav>
-        </div>
-    </header>
-
-
-    <!-- Project Content -->
-    <section class="section project-detail">
-        <h1 class="project-title">Parking Pest</h1>
-        <p class="project-tagline">
-            Data-driven analysis of parking violations and enforcement behavior.
-        </p>
-
-        <div class="parkingpest-hero-container">
-            <img src="../assets/parking-pest.jpg" alt="Parking Pest preview" class="project-hero" />
-        </div>
-
-        <h3>Overview</h3>
-        <p>
-            Parking Pest is a data analysis project designed to explore patterns in parking
-            enforcement, vehicle traffic, and violation behavior over time. By aggregating
-            high-frequency numerical data collected from multiple parking locations, the
-            project provides insight into when and where violations are most likely to occur.
-            The goal is to replace anecdotal assumptions about parking enforcement with
-            measurable, reproducible analysis.
-        </p>
-
-        <h3>Why I Built It</h3>
-        <p>
-            I built Parking Pest to better understand how real-world operational data can
-            reveal behavioral patterns at scale. Parking enforcement is a system that affects
-            thousands of people daily, yet its dynamics are rarely examined quantitatively.
-            This project allowed me to work with large time-series datasets, explore
-            seasonality and anomalies, and think critically about how data-driven insights
-            could inform both users and policymakers.
-        </p>
-
-        <h3>My Role</h3>
-        <p>
-            I designed the end-to-end data pipeline for Parking Pest, including preprocessing,
-            aggregation, and exploratory analysis of time-series data. I implemented
-            statistical summaries and visualizations to identify trends in violation rates,
-            vehicle flow, and enforcement intensity. Throughout the project, I focused on
-            building clean, reproducible analysis workflows that could scale as additional
-            locations or time periods were added.
-        </p>
-
-        <h3>Tech Stack</h3>
-        <ul>
-            <li><strong>C++</strong> for high-performance dataset generation and preprocessing</li>
-            <li><strong>Python</strong> for data ingestion, cleaning, and analytical workflows</li>
-            <li><strong>XGBoost</strong> for modeling and predicting parking violation behavior</li>
-            <li><strong>HTML</strong> for the project dashboard and website structure</li>
-            <li><strong>CSS</strong> for layout, styling, and visual presentation</li>
-        </ul>
-
-
-        <h3>Key Findings</h3>
-        <ul>
-            <li>Violation rates vary significantly by time of day and day of week.</li>
-            <li>High vehicle volume does not always correlate with higher enforcement activity.</li>
-            <li>Seasonal patterns play a meaningful role in both traffic and violations.</li>
-        </ul>
-
-        <h3>My Takeaways</h3>
-        <ul>
-            <li>Time-series data requires careful preprocessing to avoid misleading conclusions.</li>
-            <li>Visual exploration is critical for identifying patterns before modeling.</li>
-            <li>Real-world data is noisy, but structure emerges with sufficient scale.</li>
-            <li>Clear communication of results matters as much as the analysis itself.</li>
-        </ul>
-
-        <div class="gallery-grid">
-            <img src="../assets/parkingpest1.jpg" alt="Parking Pest data visualization" />
-            <img src="../assets/parkingpest2.jpg" alt="Parking Pest time series analysis" />
-            <img src="../assets/parkingpest3.jpg" alt="Parking Pest summary dashboard" />
-        </div>
-    </section>
-
-    <!-- Footer -->
-  <footer class="footer">
-    <div class="footer-content">
-      <div class="footer-socials">
-        <a href="https://www.instagram.com/robertschilp20" target="_blank" aria-label="Instagram">
-          <img src="assets/instagram.png" alt="Instagram" />
-        </a>
-
-        <a href="https://www.linkedin.com/in/robertschilp/" target="_blank" aria-label="LinkedIn">
-          <img src="assets/linkedin.png" alt="LinkedIn" />
-        </a>
-
-        <a href="https://github.com/rschilp" target="_blank" aria-label="GitHub">
-          <img src="assets/github.png" alt="GitHub" />
-        </a>
-      </div>
-
-      <p>© 2026 Robert Schilp</p>
+<main>
+  <div class="p-hero">
+    <div class="wrap">
+      <a class="back" href="../index.html#work">← all work</a>
+      <h1 class="rv">Parking Pest<span class="lime">.</span></h1>
+      <p class="tagline rv d1">Beating University of Michigan parking enforcement by predicting when they are most likely to ticket.</p>
+      <div class="meta rv d2"><div><small>Type</small><span>Personal project</span></div><div><small>Shipped</small><span>February 2026</span></div><div><small>Stack</small><span>C++ · Python · XGBoost · Streamlit</span></div><div><small>Model</small><span>XGBRegressor</span></div></div>
+      <div class="p-cover rv d3"><img src="../assets/opt/parkingpest1.webp" alt="Parking Pest analysis"></div>
     </div>
-  </footer>
-</body>
+  </div>
 
+  <div class="wrap">
+    <div class="p-body">
+      <ul class="p-toc"><li><a href="#the-goal">The goal</a></li><li><a href="#try-it">Try it</a></li><li><a href="#how-it-works">How it works</a></li><li><a href="#what-the-data-says">What the data says</a></li><li><a href="#what-i-learned">What I learned</a></li><li><a href="#gallery">Gallery</a></li></ul>
+      <div class="p-main">
+        <section id="the-goal" class="rv"><h2>The goal</h2><p>Everyone on campus has eaten a parking ticket. Parking Pest flips the script: instead of helping enforcement, it models <b style="color:var(--fg)">when and where enforcement is most active</b>, so drivers know when they can risk it and when to feed the meter.</p></section><section id="try-it" class="rv"><h2>Try it</h2>
+<div class="card wcard demo">
+  <div class="top"><h3>When can you risk it?</h3><span class="badge">● try it</span></div>
+  <p class="illus" style="margin-bottom:14px">Ticket risk by day and hour · illustrative data</p>
+  <div class="heat-wrap">
+    <div class="days"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>
+    <div id="pp-heat"></div>
+  </div>
+  <div class="hours"><span>12a</span><span>6a</span><span>12p</span><span>6p</span><span>11p</span></div>
+  <div class="legend"><span>safe</span><i></i><span>they're out</span></div>
+  <div class="verdict"><div class="pct" id="pp-pct">—</div><div class="msg" id="pp-msg">Tap a time slot. Should you risk the meter?</div></div>
+</div></section><section id="how-it-works" class="rv"><h2>How it works</h2><ul class="pts">
+        <li><b>C++</b> for high-performance dataset generation and preprocessing.</li>
+        <li><b>Python</b> for ingestion, cleaning and the analysis workflow.</li>
+        <li><b>XGBoost (XGBRegressor)</b> to predict ticketing intensity by location and time.</li>
+        <li><b>Streamlit</b> dashboard so anyone can check the risk before they park.</li>
+      </ul>
+      <p style="margin-top:18px">The guiding rule was to maximize the odds of success while keeping the scope small: one well-tuned model and one clear dashboard, rather than a sprawling app.</p></section><section id="what-the-data-says" class="rv"><h2>What the data says</h2><ul class="pts">
+        <li>Ticketing varies a lot by <b>time of day and day of week</b>. There are clear peak windows.</li>
+        <li>More cars does <b>not</b> always mean more enforcement.</li>
+        <li><b>Seasonal patterns</b> matter for both traffic and tickets.</li>
+      </ul></section><section id="what-i-learned" class="rv"><h2>What I learned</h2><ul class="pts">
+        <li>Time-series data needs careful preprocessing or it will mislead you.</li>
+        <li>Visual exploration before modeling is how you find the patterns worth modeling.</li>
+        <li>Real-world data is noisy, but structure shows up at scale.</li>
+        <li>Communicating the result clearly matters as much as the analysis.</li>
+      </ul></section>
+        <section id="gallery" class="rv"><h2>Gallery</h2><div class="gallery"><figure class="wide"><img src="../assets/opt/parkingpest3.webp" alt="Dashboard summary" loading="lazy"><figcaption>Dashboard summary</figcaption></figure><figure class=""><img src="../assets/opt/parkingpest2.webp" alt="Time-series view" loading="lazy"><figcaption>Time-series view</figcaption></figure><figure class=""><img src="../assets/opt/parking-pest.webp" alt="Parking Pest" loading="lazy"><figcaption>Parking Pest</figcaption></figure></div></section>
+      </div>
+    </div>
+
+    <a class="next" href="bassmaster.html"><div><small>next project</small><b>BassMaster</b></div><span class="arr">→</span></a>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="row" style="margin-top:0">
+      <span>© 2026 Robert Schilp · press <button class="kbtn" data-palette>⌘K</button></span>
+      <nav><a href="https://www.linkedin.com/in/robertschilp/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/rschilp" target="_blank" rel="noopener">GitHub</a><a href="mailto:rschilp@umich.edu">Email</a><a href="../assets/resume.pdf" target="_blank" rel="noopener">Resume</a></nav>
+    </div>
+  </div>
+</footer>
+
+<div class="lb" id="lb"><img alt=""></div>
+<script src="../js/site.js"></script>
+<script src="../js/demos.js"></script>
+<script>
+  // table of contents highlight + click-to-zoom gallery
+  (() => {
+    const links = [...document.querySelectorAll('.p-toc a')];
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id));
+    }), { rootMargin: '-30% 0px -60% 0px' });
+    links.forEach(a => { const s = document.querySelector(a.getAttribute('href')); s && io.observe(s); });
+    const lb = document.getElementById('lb'), lbi = lb.querySelector('img');
+    document.querySelectorAll('.gallery img, .p-cover img').forEach(img => img.addEventListener('click', () => { lbi.src = img.src; lbi.alt = img.alt; lb.classList.add('open'); }));
+    lb.addEventListener('click', () => lb.classList.remove('open'));
+    addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('open'); });
+  })();
+</script>
+</body>
 </html>

@@ -1,0 +1,61 @@
+/* =====================================================================
+   Project case-study pages
+   ===================================================================== */
+.p-hero { padding: clamp(120px, 16vw, 190px) 0 clamp(40px, 6vw, 70px); border-bottom: 1px solid var(--line); }
+.p-hero .back { font: 13px var(--mono); color: var(--dim); text-decoration: none; }
+.p-hero .back:hover { color: var(--lime); }
+.p-hero h1 { font-size: clamp(56px, 11vw, 160px); letter-spacing: -.055em; line-height: .86; font-weight: 700; margin: 22px 0 22px; }
+.p-hero .tagline { font-size: clamp(19px, 2vw, 26px); color: var(--fg2); max-width: 760px; line-height: 1.35; }
+.meta { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 48px; }
+.meta div { border-top: 1px solid var(--line); padding-top: 14px; }
+.meta small { display: block; font: 11px var(--mono); color: var(--dim); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 6px; }
+.meta span { font-size: 15px; line-height: 1.45; }
+
+.p-cover { margin-top: clamp(32px, 5vw, 56px); border-radius: 22px; overflow: hidden; border: 1px solid var(--line); background: #fff; max-height: 620px; }
+.p-cover img { width: 100%; height: 100%; object-fit: cover; max-height: 620px; }
+
+.p-body { display: grid; grid-template-columns: 240px 1fr; gap: clamp(24px, 5vw, 80px); padding: clamp(56px, 8vw, 110px) 0; }
+.p-toc { position: sticky; top: 100px; align-self: start; list-style: none; font: 13px var(--mono); }
+.p-toc a { display: block; padding: 7px 0; color: var(--dim); text-decoration: none; border-left: 2px solid var(--line); padding-left: 14px; }
+.p-toc a:hover, .p-toc a.on { color: var(--lime); border-color: var(--lime); }
+.p-main { max-width: 760px; }
+.p-main section { margin-bottom: 64px; }
+.p-main h2 { font-size: clamp(28px, 3vw, 40px); letter-spacing: -.035em; margin-bottom: 18px; }
+.p-main p { font-size: 17px; line-height: 1.7; color: var(--fg2); margin-bottom: 16px; }
+.p-main ul.pts { list-style: none; }
+.p-main ul.pts li { position: relative; padding: 14px 0 14px 28px; border-bottom: 1px solid var(--line); font-size: 16px; line-height: 1.55; color: var(--fg2); }
+.p-main ul.pts li::before { content: "→"; position: absolute; left: 0; color: var(--lime); font-family: var(--mono); }
+.p-main ul.pts li b { color: var(--fg); font-weight: 600; }
+.mstones { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.mstones div { padding: 20px; border-radius: 16px; border: 1px solid var(--line); background: var(--bg2); }
+.mstones b { display: block; font-size: 34px; letter-spacing: -.04em; color: var(--lime); line-height: 1; margin-bottom: 8px; }
+.mstones span { font: 12px/1.5 var(--mono); color: var(--dim); }
+
+.demo { padding: clamp(20px, 3vw, 32px); }
+.demo .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.demo h3 { font-size: 22px; letter-spacing: -.02em; }
+
+.gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.gallery figure { border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: #fff; }
+.gallery figure.wide { grid-column: span 2; }
+.gallery img { width: 100%; height: auto; cursor: zoom-in; }
+.gallery figcaption { background: var(--bg2); font: 12px var(--mono); color: var(--dim); padding: 10px 14px; }
+
+.next { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 48px 0; border-top: 1px solid var(--line); text-decoration: none; }
+.next small { font: 12px var(--mono); color: var(--dim); }
+.next b { display: block; font-size: clamp(36px, 6vw, 80px); letter-spacing: -.05em; line-height: 1; margin-top: 8px; transition: color .2s, transform .3s; }
+.next:hover b { color: var(--lime); transform: translateX(10px); }
+.next .arr { font-size: clamp(36px, 6vw, 80px); color: var(--lime); }
+
+/* lightbox */
+.lb { position: fixed; inset: 0; z-index: 120; background: #000e; display: none; place-items: center; padding: 4vw; cursor: zoom-out; }
+.lb.open { display: grid; animation: fade .15s; }
+.lb img { max-width: 100%; max-height: 90vh; border-radius: 10px; background: #fff; }
+
+@media (max-width: 900px) {
+  .meta { grid-template-columns: 1fr 1fr; }
+  .p-body { grid-template-columns: 1fr; }
+  .p-toc { display: none; }
+  .gallery, .mstones { grid-template-columns: 1fr; }
+  .gallery figure.wide { grid-column: span 1; }
+}

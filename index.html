@@ -1,115 +1,290 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-  <link rel="icon" type="image/png" href="favicon.png">
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Robert Schilp</title>
-
-  <!-- CSS -->
-  <link rel="stylesheet" href="styles.css" />
-
-  <!-- Google Font -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Robert Schilp · Data Science</title>
+  <meta name="description" content="Robert Schilp: data science at the University of Michigan, Associate Analyst with the Detroit Tigers, co-founder of Homestream." />
+  <meta property="og:title" content="Robert Schilp · Data Science" />
+  <meta property="og:description" content="Data science at Michigan. Associate Analyst, Detroit Tigers. Co-founder of Homestream." />
+  <meta property="og:image" content="https://www.robertschilp.com/assets/opt/pro-union.webp" />
+  <meta name="theme-color" content="#08090b" />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/site.css" />
+  <link rel="stylesheet" href="css/home.css" />
 </head>
+<body data-root="">
 
-<body>
-  <!-- Navigation -->
-  <header class="navbar">
-    <div class="nav-container">
-      <!-- Left: Home icon -->
-      <a href="index.html" class="nav-home">
-        <img src="assets/home1.png" alt="Home" class="home-icon" />
-      </a>
+<header class="nav">
+  <a class="logo" href="#top">RS<span class="lime">.</span></a>
+  <ul>
+    <li><a href="#work">work</a></li>
+    <li class="hide-m"><a href="#experience">experience</a></li>
+    <li class="hide-m"><a href="#journey">journey</a></li>
+    <li class="hide-m"><a href="#life">life</a></li>
+    <li><a href="assets/resume.pdf" target="_blank" rel="noopener">resume</a></li>
+    <li><button class="kbtn" data-palette aria-label="Open command menu">⌘K</button></li>
+  </ul>
+</header>
 
-      <!-- Right: Navigation links -->
-      <nav>
-        <ul class="nav-links">
-          <li><a href="projects.html">Projects</a></li>
-          <li><a href="bio.html">Bio</a></li>
-          <li><a href="hobbies.html">Hobbies</a></li>
-          <li><a href="assets/resume.pdf" target="_blank">Resume</a></li>
-        </ul>
-      </nav>
-    </div>
-  </header>
+<main id="top">
 
-  <!-- MAIN CONTENT WRAPPER (CRITICAL) -->
-  <main class="main-content">
+  <!-- ================= HERO: live K-means ================= -->
+  <section class="hero">
+    <canvas id="km" aria-label="Interactive K-means clustering demo. Drag centroids or click to add points."></canvas>
 
-    <!-- HERO IMAGE GROUP -->
-    <div class="hero-group">
-      <img src="assets/hero-left.png" alt="Decorative left accent" class="hero-side hero-side-left" />
-
-      <img src="assets/portrait.jpg" alt="Robert Schilp portrait" class="hero-image" />
-
-      <img src="assets/hero-right.png" alt="Decorative right accent" class="hero-side hero-side-right" />
-    </div>
-    <!-- Bio Section -->
-    <section id="bio" class="section bio">
-      <p class="bio-text">
-        Hi — I’m Robert Schilp. Stay a while!
-      </p>
-
-    </section>
-
-    <!-- Image Gallery -->
-    <section id="gallery" class="section image-gallery">
-      <div class="gallery-grid">
-        <video autoplay muted loop playsinline>
-          <source src="assets/singing-video.mp4" type="video/mp4" />
-        </video>
-
-        <img src="assets/life1.jpg" alt="Robert outdoors" />
-        <img src="assets/life2.jpg" alt="Robert working" />
-
-        <video autoplay muted loop playsinline>
-          <source src="assets/batting-cage.mp4" type="video/mp4" />
-        </video>
-
-        <img src="assets/life3.jpg" alt="Robert on the water" />
-        <img src="assets/life4.jpg" alt="Robert in the mountains" />
-        <img src="assets/life7.jpg" alt="Robert beekeeping" />
-        <img src="assets/life9.jpg" alt="Robert waterfall" />
-
-        <video autoplay muted loop playsinline>
-          <source src="assets/first-skiing.mp4" type="video/mp4" />
-        </video>
-
-        <img src="assets/life5.jpg" alt="Robert in the city" />
-        <img src="assets/life6.jpg" alt="Robert on a boat" />
-
-        <video autoplay muted loop playsinline>
-          <source src="assets/tigers-game.mp4" type="video/mp4" />
-        </video>
+    <div class="hero-copy">
+      <div class="eyebrow">Data Science · University of Michigan</div>
+      <h1><span>Robert</span><span>Schilp<span class="lime" style="display:inline">.</span></span></h1>
+      <p class="sub">Associate Analyst with the <b>Detroit Tigers</b>. Co-founder of <b>Homestream</b>. I turn messy, real-world data into decisions, from bass-fishing models to beating campus parking enforcement.</p>
+      <div class="cta">
+        <a class="btn primary" href="#work">See the work ↓</a>
+        <a class="btn" href="assets/resume.pdf" target="_blank" rel="noopener">Resume</a>
       </div>
-    </section>
-
-  </main>
-
-  <!-- Footer -->
-  <footer class="footer">
-    <div class="footer-content">
-      <div class="footer-socials">
-        <a href="https://www.instagram.com/robertschilp20" target="_blank" aria-label="Instagram">
-          <img src="assets/instagram.png" alt="Instagram" />
-        </a>
-
-        <a href="https://www.linkedin.com/in/robertschilp/" target="_blank" aria-label="LinkedIn">
-          <img src="assets/linkedin.png" alt="LinkedIn" />
-        </a>
-
-        <a href="https://github.com/rschilp" target="_blank" aria-label="GitHub">
-          <img src="assets/github.png" alt="GitHub" />
-        </a>
-      </div>
-
-      <p>© 2026 Robert Schilp</p>
     </div>
-  </footer>
+
+    <div class="panel" id="panel">
+      <button class="pbtn panel-toggle" id="ptoggle">k-means ▾</button>
+      <div class="body">
+        <div class="row"><span class="title">k-means</span><span class="status" id="status">running</span></div>
+        <div class="row">
+          <span>clusters <b>k</b></span>
+          <span class="stepper"><button class="pbtn" id="kdn" aria-label="fewer clusters">−</button><b id="kval">3</b><button class="pbtn" id="kup" aria-label="more clusters">+</button></span>
+        </div>
+        <div style="margin-bottom:6px">start centroids</div>
+        <div class="seg" id="init"><button data-v="random">random</button><button data-v="pp" class="on">k-means++</button><button data-v="bad">bad</button></div>
+        <div class="pbtns"><button class="pbtn on" id="play">pause</button><button class="pbtn" id="stepb">step</button><button class="pbtn" id="newd">new data</button></div>
+        <div class="row" style="margin-bottom:4px"><span>iter <b id="it">0</b></span><span>WCSS <b id="wcss">—</b></span></div>
+        <canvas id="spark" aria-hidden="true"></canvas>
+        <div id="tip">Drag a ⊕ centroid · click empty space to drop points</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= STATS ================= -->
+  <div class="stats">
+    <div class="stat rv"><div class="n">MLB</div><div class="l">Associate Analyst &amp; Database Engineer · Detroit Tigers</div></div>
+    <div class="stat rv d1"><div class="n">$25k+</div><div class="l">non-dilutive funding raised for Homestream</div></div>
+    <div class="stat rv d2"><div class="n">50+</div><div class="l">product demos led for customers &amp; investors</div></div>
+    <div class="stat rv d3"><div class="n">2×</div><div class="l">Club World Series · former President, UM Club Baseball</div></div>
+  </div>
+
+  <!-- ================= WORK ================= -->
+  <section class="sec" id="work">
+    <div class="wrap">
+      <div class="sec-head rv"><h2>Work that<br>actually runs.</h2><span class="idx">01 / work</span></div>
+
+      <div class="work-grid">
+        <!-- Homestream -->
+        <article class="card wcard w-hs rv">
+          <div class="top"><h3>Homestream</h3><span class="badge">● try it</span></div>
+          <div class="tag">Real-estate data platform · Co-founder · 2025–26</div>
+          <p class="blurb">An AI-powered platform that screens rental deals in seconds. I raised $25k+ in non-dilutive funding, led 50+ demos, and we made the semifinals of the 2026 Michigan Business Challenge.</p>
+          <label for="hs-price">Purchase price · $<span id="hs-pv">180,000</span></label>
+          <input id="hs-price" type="range" min="60000" max="500000" step="5000" value="180000">
+          <label for="hs-rent">Monthly rent · $<span id="hs-rv">1,750</span></label>
+          <input id="hs-rent" type="range" min="600" max="5000" step="25" value="1750">
+          <div class="hs-out">
+            <div><div class="big" id="hs-score">—</div><small>deal score</small></div>
+            <div style="flex:1">
+              <small>cap rate <b id="hs-cap" style="color:var(--fg)">—</b> · 1% rule <b id="hs-one">—</b></small>
+              <div class="bar"><i id="hs-bar" style="width:0"></i></div>
+              <small id="hs-verdict"></small>
+            </div>
+          </div>
+          <div class="more"><span class="chips"><span class="chip">APIs</span><span class="chip">Python</span><span class="chip">Figma</span></span><a href="projects/homestream.html">case study →</a></div>
+        </article>
+
+        <!-- Parking Pest -->
+        <article class="card wcard w-pp rv d1">
+          <div class="top"><h3>Parking Pest</h3><span class="badge">● try it</span></div>
+          <div class="tag">Beating U-M parking enforcement · 2026</div>
+          <p class="blurb">Everyone on campus has eaten a parking ticket. I modeled when enforcement actually patrols, so you know when you can risk it.</p>
+          <div class="heat-wrap">
+            <div class="days"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>
+            <div id="pp-heat"></div>
+          </div>
+          <div class="hours"><span>12a</span><span>6a</span><span>12p</span><span>6p</span><span>11p</span></div>
+          <div class="legend"><span>safe</span><i></i><span>they're out</span></div>
+          <div class="verdict"><div class="pct" id="pp-pct">—</div><div class="msg" id="pp-msg">Tap a time slot. Should you risk the meter?</div></div>
+          <div class="more"><span class="illus">illustrative data</span><a href="projects/parkingpest.html">case study →</a></div>
+        </article>
+
+        <!-- BassMaster -->
+        <article class="card wcard w-bm rv">
+          <div class="top"><h3>BassMaster</h3><span class="badge" style="color:var(--cyan);border-color:#5ee0ff55">ML</span></div>
+          <div class="tag">Bass-fishing classifier + regression · Python · 2026</div>
+          <p class="blurb">Random Forest classifiers predict whether you'll catch a fish; regression models estimate its weight and length from water temperature, lure, time of day and location.</p>
+          <div class="bm-figs">
+            <img src="assets/opt/confusion_matrix.webp" alt="Confusion matrix for the catch classifier" loading="lazy">
+            <img src="assets/opt/actual_expected.webp" alt="Actual vs. predicted fish size" loading="lazy">
+          </div>
+          <div class="more"><span class="chips"><span class="chip">scikit-learn</span><span class="chip">Random Forest</span><span class="chip">pandas</span></span><a href="projects/bassmaster.html">case study →</a></div>
+        </article>
+
+        <!-- Coursework -->
+        <article class="card wcard w-cw rv d1">
+          <div class="top"><h3>The math underneath</h3></div>
+          <div class="tag">Coursework · University of Michigan</div>
+          <ul class="courses">
+            <li>Artificial Intelligence <span>EECS 492</span></li>
+            <li>Information Retrieval &amp; Web Search <span>EECS 486</span></li>
+            <li>Database Management Systems <span>EECS 484</span></li>
+            <li>Data Science &amp; Machine Learning <span>DATASCI 315 / 415</span></li>
+            <li>Applied Regression Analysis <span>STATS 413</span></li>
+            <li>Linear Algebra <span>MATH</span></li>
+          </ul>
+          <div class="more"><span class="chips"><span class="chip">SnowPro Core certified</span></span><a href="projects/linearalgebra.html">more →</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= EXPERIENCE ================= -->
+  <section class="sec" id="experience" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head rv"><h2>Experience.</h2><span class="idx">02 / experience</span></div>
+      <div class="exp">
+        <ol class="xlist">
+          <li class="now rv">
+            <div class="when">Apr 2026 – present<br>Detroit, MI</div>
+            <div><h3>Detroit Tigers<small>Associate Analyst / Associate Database Engineer</small></h3>
+              <p>Analyze player performance data, validate daily analytical reports, and build predictive models that support baseball operations and front-office decisions.</p></div>
+          </li>
+          <li class="rv">
+            <div class="when">May 2025 – May 2026<br>Ann Arbor, MI</div>
+            <div><h3>Homestream<small>Co-founder · Real-estate data platform</small></h3>
+              <p>Raised $25k+ in non-dilutive funding, led 50+ demos for customers and investors, and took the company through Ann Arbor SPARK and the semifinals of the 2026 Michigan Business Challenge.</p></div>
+          </li>
+          <li class="rv">
+            <div class="when">Jun – Aug 2026<br>Virtual</div>
+            <div><h3>Dreamteam Network<small>Professional development cohort</small></h3>
+              <p>Selected for a cohort on careers in tech and enterprise software, learning from leaders in solutions engineering, enterprise sales and customer-facing technical roles.</p></div>
+          </li>
+          <li class="rv">
+            <div class="when">Sep 2025 – May 2026<br>Ann Arbor, MI</div>
+            <div><h3>UM Club Baseball<small>President</small></h3>
+              <p>Ran the club behind back-to-back trips to the Club World Series.</p></div>
+          </li>
+          <li class="rv">
+            <div class="when">2021 – present</div>
+            <div><h3>Giving back<small>Special Olympics · Homeless Coalition · Tutoring</small></h3>
+              <p>Volunteer with Special Olympics Michigan Swim School (2024–present). Founded the Henry Ford Homeless Coalition. Volunteer tutor for Henry Ford College athletes.</p></div>
+          </li>
+        </ol>
+
+        <aside class="side rv d1">
+          <div class="photo"><img src="assets/opt/pro-eecs.webp" alt="Robert outside the EECS building at Michigan" loading="lazy"></div>
+          <div class="card box">
+            <h4>Education</h4>
+            <div class="edu"><b>University of Michigan</b> · Data Science<span>Aug 2023 – May 2027</span></div>
+            <div class="edu"><b>Henry Ford College</b> · A.A., Honors<span>2021 – 2023 · 3.78 GPA · Edsel Ford Scholar</span></div>
+            <h4>Toolkit</h4>
+            <div class="chips"><span class="chip">Python</span><span class="chip">SQL</span><span class="chip">C++</span><span class="chip">R</span><span class="chip">XGBoost</span><span class="chip">Random Forests</span><span class="chip">Streamlit</span><span class="chip">Snowflake</span><span class="chip">Figma</span></div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= JOURNEY ================= -->
+  <section class="sec" id="journey" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head rv"><h2>Detroit → Asia<br>→ Detroit.</h2><span class="idx">03 / journey</span></div>
+      <div class="route" id="route">
+        <div class="rail"></div><div class="fill" id="routeFill"></div>
+
+        <div class="stop">
+          <span class="dot"></span>
+          <div class="txt"><div class="yr">HOME</div><h3>Detroit</h3><p>Middle kid in a family of seven. You learn early how to listen, adapt and find your spot in a busy room.</p></div>
+          <div class="pic flags"><img src="assets/opt/usa.webp" alt="United States flag" loading="lazy" style="width:70%;height:auto;object-fit:contain"></div>
+        </div>
+        <div class="stop">
+          <span class="dot"></span>
+          <div class="txt"><div class="yr">AGE 7</div><h3>Japan</h3><p>Japanese Little League, where weekend practices could run nine hours. That's where the work ethic came from.</p></div>
+          <div class="pic flags"><img src="assets/opt/japan.webp" alt="Japan flag" loading="lazy" style="width:70%;height:auto;object-fit:contain"></div>
+        </div>
+        <div class="stop">
+          <span class="dot"></span>
+          <div class="txt"><div class="yr">THROUGH AGE 14</div><h3>China</h3><p>Seven years abroad in total. Being dropped into new cultures young taught me independence and curiosity.</p></div>
+          <div class="pic flags"><img src="assets/opt/china.webp" alt="China flag" loading="lazy" style="width:70%;height:auto;object-fit:contain"></div>
+        </div>
+        <div class="stop">
+          <span class="dot"></span>
+          <div class="txt"><div class="yr">2021 – 2023</div><h3>Henry Ford College</h3><p>Baseball captain, 3.78 GPA, Edsel Ford Honors scholar. Founded a homeless coalition and tutored student-athletes.</p></div>
+          <div class="pic"><img src="assets/opt/hfc2.webp" alt="Robert playing baseball for Henry Ford College" loading="lazy" style="object-position:center 25%"></div>
+        </div>
+        <div class="stop">
+          <span class="dot"></span>
+          <div class="txt"><div class="yr">2023 → MAY 2027</div><h3>Michigan</h3><p>Transferred to study Data Science. Built Homestream, ran Club Baseball, and started building models for fun.</p></div>
+          <div class="pic"><img src="assets/opt/pro-union.webp" alt="Robert at the Michigan Union" loading="lazy"></div>
+        </div>
+        <div class="stop">
+          <span class="dot"></span>
+          <div class="txt"><div class="yr">2026 → NOW</div><h3>Detroit Tigers</h3><p>Full circle. Back in Detroit, building models for a big-league front office.</p></div>
+          <div class="pic"><video data-lazy="assets/opt/tigers-game.mp4" poster="assets/opt/tigers-game-poster.webp" muted loop playsinline aria-label="Tigers game"></video></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= LIFE ================= -->
+  <section class="sec" id="life" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head rv"><h2>Off the clock.</h2><span class="idx">04 / life</span></div>
+      <div class="bento">
+        <div class="tile t-w2 t-h2 rv">
+          <video data-lazy="assets/opt/singing-video.mp4" poster="assets/opt/singing-video-poster.webp" muted loop playsinline aria-label="Toucan Tango playing live"></video>
+          <div class="cap"><b>Toucan Tango</b><span>started the band · 4 members · 5 live shows</span></div>
+        </div>
+        <div class="tile txt statcard rv d1">
+          <h3>Baseball,<br>always.</h3>
+          <div class="nums"><div><b>2×</b>Club World Series</div><div><b>9 hr</b>Little League practices</div></div>
+        </div>
+        <div class="tile t-h2 rv d2"><img src="assets/opt/baseball.webp" alt="UM Club Baseball teammates" loading="lazy"><div class="cap"><b>UM Club Baseball</b><span>president, 2025–26</span></div></div>
+        <div class="tile rv d1"><img src="assets/opt/life3.webp" alt="Robert playing guitar" loading="lazy" style="object-position:center 30%"><div class="cap"><b>Guitar</b><span>picked it up during COVID</span></div></div>
+
+        <div class="tile t-w2 m-1 rv"><img src="assets/opt/fishing2.webp" alt="Robert holding a large fish" loading="lazy" style="object-position:center 35%"><div class="cap"><b>Fishing</b><span>bass + saltwater · rebuilt a 9 ft jon boat</span></div></div>
+        <div class="tile rv d1"><img src="assets/opt/hunting2.webp" alt="Robert bow hunting" loading="lazy"><div class="cap"><b>Bow hunting</b><span>taught myself from scratch</span></div></div>
+        <div class="tile rv d2"><img src="assets/opt/life7.webp" alt="Beekeeping" loading="lazy"><div class="cap"><b>Beekeeping</b><span>yes, really</span></div></div>
+
+        <div class="tile rv"><video data-lazy="assets/opt/first-skiing.mp4" poster="assets/opt/first-skiing-poster.webp" muted loop playsinline aria-label="Skiing"></video><div class="cap"><b>First time skiing</b></div></div>
+        <div class="tile rv d1"><img src="assets/opt/life2.webp" alt="Canoe trip" loading="lazy"><div class="cap"><b>On the water</b></div></div>
+        <div class="tile t-w2 m-1 rv d2"><img src="assets/opt/toucan2.webp" alt="Toucan Tango crowd" loading="lazy"><div class="cap"><b>Live at a house show</b></div></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="big rv">Let's build<br>something. <a href="mailto:rschilp@umich.edu" class="lime">Say hi →</a></div>
+    <div class="row">
+      <span>© 2026 Robert Schilp · press <button class="kbtn" data-palette>⌘K</button> or type “fish”</span>
+      <nav><a href="https://www.linkedin.com/in/robertschilp/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/rschilp" target="_blank" rel="noopener">GitHub</a><a href="https://www.instagram.com/robertschilp20" target="_blank" rel="noopener">Instagram</a><a href="assets/resume.pdf" target="_blank" rel="noopener">Resume</a></nav>
+    </div>
+  </div>
+</footer>
+
+<script src="js/site.js"></script>
+<script src="js/kmeans.js"></script>
+<script src="js/demos.js"></script>
+<script>
+  // Journey: fill the route line as you scroll and light up each stop the line has reached.
+  (() => {
+    const route = document.getElementById('route'), fill = document.getElementById('routeFill');
+    const stops = [...route.querySelectorAll('.stop')];
+    function update() {
+      const r = route.getBoundingClientRect(), mark = innerHeight * .6;
+      const h = Math.max(0, Math.min(r.height, mark - r.top));
+      fill.style.height = h + 'px';
+      stops.forEach(s => s.classList.toggle('lit', s.offsetTop + 40 <= h));
+    }
+    addEventListener('scroll', update, { passive: true }); addEventListener('resize', update); update();
+  })();
+</script>
 </body>
-
 </html>
