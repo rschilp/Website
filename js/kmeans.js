@@ -56,6 +56,36 @@
   }
 
   /* ---------- starting centroids ---------- */
+  // k-means++ seeding: each new centroid picked with probability ∝ squared distance to the nearest existing one
+  function ppSeed(P, k) {
+    const C = [{ ...P[Math.floor(Math.random() * P.length)] }];
+    while (C.length < k) {
+      const D = P.map(p => Math.min(...C.map(c => d2(p, c))));
+      let r = Math.random() * D.reduce((a, b) => a + b, 0), i = 0;
+      while ((r -= D[i]) > 0 && i < P.length - 1) i++;
+      C.push({ ...P[i] });
+    }
+    return C;
+  }
+  // Run Lloyd's silently from a seeding and return the WCSS it converges to.
+  function finalWcss(P, seed) {
+    const C = seed.map(c => ({ ...c })), k = C.length, lab = new Int8Array(P.length);
+    let w = 0;
+    for (let it = 0; it < 50; it++) {
+      let changed = 0; w = 0;
+      P.forEach((p, n) => {
+        let b = 0, bd = Infinity;
+        for (let i = 0; i < k; i++) { const d = d2(p, C[i]); if (d < bd) { bd = d; b = i; } }
+        if (lab[n] !== b) { changed++; lab[n] = b; }
+        w += bd;
+      });
+      const sx = new Float64Array(k), sy = new Float64Array(k), n = new Uint32Array(k);
+      P.forEach((p, j) => { sx[lab[j]] += p.x; sy[lab[j]] += p.y; n[lab[j]]++; });
+      C.forEach((c, i) => { if (n[i]) { c.x = sx[i] / n[i]; c.y = sy[i] / n[i]; } });
+      if (!changed && it) break;
+    }
+    return w;
+  }
   function initCentroids() {
     const P = S.pts.map(p => ({ x: p.tx, y: p.ty })), k = S.k;
     let C = [];
@@ -63,14 +93,14 @@
       const idx = new Set(); while (idx.size < Math.min(k, P.length)) idx.add(Math.floor(Math.random() * P.length));
       C = [...idx].map(i => ({ ...P[i] }));
     } else if (S.init === 'pp') {
-      // k-means++: each new centroid picked with probability ∝ squared distance to the nearest existing one
-      C.push({ ...P[Math.floor(Math.random() * P.length)] });
-      while (C.length < k) {
-        const D = P.map(p => Math.min(...C.map(c => d2(p, c))));
-        let r = Math.random() * D.reduce((a, b) => a + b, 0), i = 0;
-        while ((r -= D[i]) > 0 && i < P.length - 1) i++;
-        C.push({ ...P[i] });
+      // k-means++ with n_init = 8 (like scikit-learn): try 8 seedings silently,
+      // run each to convergence, and animate the one that ends with the lowest WCSS.
+      let best = null, bestW = Infinity;
+      for (let trial = 0; trial < 8; trial++) {
+        const seed = ppSeed(P, k), w = finalWcss(P, seed);
+        if (w < bestW) { bestW = w; best = seed; }
       }
+      C = best;
     } else {
       // "bad": every centroid bunched in one corner, which often merges real clusters (a local optimum)
       const z = zone(), ox = z.x1 - 10, oy = z.y0 + 10;
@@ -178,29 +208,39 @@
 
   /* ---------- rendering ---------- */
   let DPR = 1;
-  const vor = document.createElement('canvas');   // low-res offscreen canvas for the regions
   function resize() {
     DPR = Math.min(devicePixelRatio || 1, 2);
     S.W = cv.clientWidth; S.H = cv.clientHeight;
     cv.width = S.W * DPR; cv.height = S.H * DPR; cx.setTransform(DPR, 0, 0, DPR, 0, 0);
   }
-  function drawRegions() {
-    const cell = narrow() ? 4 : 6, w = Math.ceil(S.W / cell), h = Math.ceil(S.H / cell);
-    if (vor.width !== w || vor.height !== h) { vor.width = w; vor.height = h; }
-    const g = vor.getContext('2d'), img = g.createImageData(w, h), D = img.data;
-    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
-      const px = x * cell, py = y * cell; let best = 0, bd = Infinity, second = Infinity;
-      for (let i = 0; i < S.cents.length; i++) {
-        const c = S.cents[i], d = (px - c.vx) ** 2 + (py - c.vy) ** 2;
-        if (d < bd) { second = bd; bd = d; best = i; } else if (d < second) second = d;
+  // Exact Voronoi regions: start from the screen rectangle and clip it by the
+  // perpendicular bisector between this centroid and every other one.
+  function clip(poly, a, b) {
+    // keep the side of the bisector of a→b that is closer to a
+    const nx = b.vx - a.vx, ny = b.vy - a.vy, mx = (a.vx + b.vx) / 2, my = (a.vy + b.vy) / 2;
+    const side = p => (p[0] - mx) * nx + (p[1] - my) * ny;   // ≤ 0 means closer to a
+    const out = [];
+    for (let i = 0; i < poly.length; i++) {
+      const p = poly[i], q = poly[(i + 1) % poly.length], sp = side(p), sq = side(q);
+      if (sp <= 0) out.push(p);
+      if ((sp < 0 && sq > 0) || (sp > 0 && sq < 0)) {
+        const t = sp / (sp - sq);
+        out.push([p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t]);
       }
-      const edge = Math.sqrt(second) - Math.sqrt(bd) < cell * .9;
-      const o = (y * w + x) * 4, c = RGB[best];
-      D[o] = c[0]; D[o + 1] = c[1]; D[o + 2] = c[2]; D[o + 3] = edge ? 40 : 9;
     }
-    g.putImageData(img, 0, 0);
-    cx.imageSmoothingEnabled = true; cx.imageSmoothingQuality = 'high';
-    cx.drawImage(vor, 0, 0, w * cell, h * cell);
+    return out;
+  }
+  function drawRegions() {
+    const rect = [[0, 0], [S.W, 0], [S.W, S.H], [0, S.H]];
+    S.cents.forEach((c, i) => {
+      let poly = rect;
+      S.cents.forEach((o, j) => { if (i !== j && poly.length) poly = clip(poly, c, o); });
+      if (poly.length < 3) return;
+      const [r, g, b] = RGB[i];
+      cx.beginPath(); poly.forEach(([x, y], n) => n ? cx.lineTo(x, y) : cx.moveTo(x, y)); cx.closePath();
+      cx.fillStyle = `rgba(${r},${g},${b},.035)`; cx.fill();
+      cx.strokeStyle = `rgba(${r},${g},${b},.28)`; cx.lineWidth = 1; cx.stroke();
+    });
   }
   function frame(t) {
     requestAnimationFrame(frame);

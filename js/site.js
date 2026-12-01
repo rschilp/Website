@@ -115,7 +115,7 @@
     help: 'commands: <span class="p">whoami</span> · <span class="p">work</span> · <span class="p">stats</span> · <span class="p">stack</span> · <span class="p">resume</span> · <span class="p">fish</span> · <span class="p">clear</span> · <span class="p">exit</span>',
     whoami: 'Robert Schilp. Data science @ umich (May 2027). Associate Analyst, Detroit Tigers. Detroit → Japan → China → Ann Arbor.',
     work: 'homestream/  parking-pest/  bassmaster/  coursework/',
-    stats: '✓ $25k+ raised for Homestream &nbsp;✓ 50+ product demos &nbsp;✓ 2× club world series &nbsp;✓ 5 live shows',
+    stats: '✓ $25k+ raised for Homestream &nbsp;✓ 50+ product demos &nbsp;✓ 2× club world series &nbsp;✓ 12+ live shows (2 at The Blind Pig)',
     stack: 'python · sql · c++ · r · xgboost · random forests · streamlit · snowflake (SnowPro Core) · figma',
     sudo: 'nice try.',
     ls: 'work/  journey/  life/  resume.pdf  .secret_fish',

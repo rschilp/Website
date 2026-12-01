@@ -159,5 +159,9 @@
   .stop .txt, .stop:nth-child(odd) .txt, .stop:nth-child(even) .txt { grid-column: 1; grid-row: 1; text-align: left; padding-top: 0; }
   .stop .pic, .stop:nth-child(odd) .pic, .stop:nth-child(even) .pic { grid-column: 1; grid-row: 2; }
   .bento { grid-auto-rows: 170px; }
+  /* small tiles: keep the caption to one short line so it doesn't cover the subject */
+  .tile .cap { padding: 22px 10px 8px; }
+  .tile .cap b { font-size: 15px; }
+  .tile:not(.t-h2) .cap span { display: none; }
   .t-w2.m-1 { grid-column: span 1; }
 }
